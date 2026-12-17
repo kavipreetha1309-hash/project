@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MEDICOPARTNER</title>
+<style>
+    *{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#0891b2;
+  --primary-dark:#0e7490;
+  --primary-glow:#22d3ee;
+  --bg:#f0fdfa;
+  --surface:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --danger:#ef4444;
+  --success:#10b981;
+  --gradient:linear-gradient(135deg,#0891b2,#22d3ee);
+  --shadow:0 10px 30px -10px rgba(8,145,178,.25);
+}
+html,body{height:100%;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--text);background:linear-gradient(160deg,#ecfeff,#f0fdfa)}
+.screen{display:none;min-height:100vh}
+.screen.active{display:block}
+
+/* SPLASH */
+.splash{display:none;align-items:center;justify-content:center;background:var(--gradient);color:#fff}
+.splash.active{display:flex}
+.logo-wrap{text-align:center;animation:emerge 1.4s ease-out both}
+.logo-mark{width:110px;height:110px;border-radius:30px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.logo-text{font-size:34px;letter-spacing:1px;font-weight:800}
+.logo-text span{font-weight:300;opacity:.85}
+.tagline{margin-top:8px;opacity:.85;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+@keyframes emerge{0%{opacity:0;transform:scale(.5);filter:blur(20px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+
+/* LOGIN */
+.login{display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#ecfeff,#f0fdfa)}
+.login.active{display:flex}
+.login-card{width:100%;max-width:400px;text-align:center;animation:fade .5s ease}
+.logo-mini{width:60px;height:60px;border-radius:18px;background:var(--gradient);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:var(--shadow)}
+.logo-mini.sm{width:36px;height:36px;border-radius:10px;margin:0}
+.login-card h2{font-size:24px;margin-bottom:4px}
+.muted{color:var(--muted);font-size:14px}
+form{margin-top:18px;display:flex;flex-direction:column;gap:12px;text-align:left}
+label{font-size:13px;color:var(--muted);font-weight:600;display:flex;flex-direction:column;gap:6px}
+input,textarea{font:inherit;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);outline:none;transition:.2s}
+input:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(8,145,178,.15)}
+.btn-primary{background:var(--gradient);color:#fff;border:none;padding:11px 18px;border-radius:10px;font-weight:600;cursor:pointer;font-size:14px;box-shadow:var(--shadow);transition:.2s}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 32px -10px rgba(8,145,178,.4)}
+.hint{font-size:11px;color:var(--muted);text-align:center;margin-top:4px}
+
+/* HOME */
+.home{display:none;flex-direction:column}
+.home.active{display:flex}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.brand b{color:var(--primary)}
+nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.tab{padding:7px 14px;border-radius:8px;text-decoration:none;color:var(--text);font-size:13px;font-weight:600;transition:.2s}
+.tab:hover{background:#f1f5f9}
+.tab.active{background:var(--gradient);color:#fff}
+.logout{margin-left:6px;background:transparent;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600}
+.logout:hover{color:var(--danger);border-color:var(--danger)}
+
+.tab-panel{display:none;padding:24px 20px;max-width:1200px;margin:0 auto;width:100%;animation:fade .3s ease}
+.tab-panel.active{display:block}
+.hello{margin-bottom:20px}
+.hello h2{font-size:24px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 4px 16px -8px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:12px}
+.card.big{max-width:800px;margin:0 auto;gap:14px}
+.card h3{font-size:16px;font-weight:700}
+.card h2{font-size:22px;color:var(--primary-dark)}
+.card p{color:var(--muted);font-size:14px;line-height:1.6}
+
+/* Meditation */
+.breath-wrap{display:flex;justify-content:center;align-items:center;height:160px}
+.breath-circle{width:80px;height:80px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;transition:transform 4s ease-in-out;box-shadow:0 0 40px rgba(34,211,238,.5)}
+.breath-circle.inhale{transform:scale(1.7)}
+.breath-circle.exhale{transform:scale(1)}
+
+/* Diet */
+.diet-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.diet-list li{display:flex;justify-content:space-between;background:#f8fafc;padding:10px 12px;border-radius:10px;font-size:13px;gap:8px}
+.diet-list li b{color:var(--primary-dark)}
+.diet-list li span{color:var(--muted);text-align:right}
+.total{text-align:right;font-size:13px;color:var(--muted)}
+
+/* Reminder */
+.timer-display{text-align:center}
+.timer-display .time{font-size:38px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+.progress{height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--gradient);transition:width 1s linear}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.row label{flex-direction:row;align-items:center;gap:6px;color:var(--text);font-size:13px;font-weight:500}
+.row .mins{width:70px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Period */
+.result{background:#f0f9ff;border-left:3px solid var(--primary);padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.7}
+.result.empty{display:none}
+
+/* Game */
+canvas{width:100%;border-radius:12px;background:linear-gradient(180deg,#0f172a,#334155);cursor:none;display:block}
+
+/* Steps */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--gradient);color:#fff;border-radius:12px;padding:12px;text-align:center}
+.stat span{font-size:11px;opacity:.85;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:1px}
+.stat b{font-size:20px;font-weight:800}
+
+/* BMI */
+.bmi-result{background:var(--gradient);color:#fff;border-radius:14px;padding:18px;text-align:center;box-shadow:var(--shadow)}
+.bmi-num{font-size:42px;font-weight:800;font-variant-numeric:tabular-nums}
+.bmi-cat{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:rgba(255,255,255,.25);display:inline-block;padding:4px 12px;border-radius:99px;margin-top:4px}
+
+/* About */
+.bullets{padding-left:20px;color:var(--muted);font-size:14px;line-height:1.9}
+.card.big h3{margin-top:8px;color:var(--primary-dark);font-size:16px}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}
+.contact-grid div{background:#f8fafc;padding:14px;border-radius:12px;font-size:13px;line-height:1.7;color:var(--muted)}
+.contact-grid b{color:var(--text)}
+.contact-form{margin-top:16px}
+
+.footer{text-align:center;padding:20px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);margin-top:20px}
+
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+@media (max-width:480px){
+  .topbar{padding:10px 14px}
+  .brand{font-size:14px}
+  .tab{padding:6px 10px;font-size:12px}
+  .tab-panel{padding:16px 14px}
+  .grid{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<section id="splash" class="screen splash active">
+  <div class="logo-wrap">
+    <div class="logo-mark">
+      <svg viewBox="0 0 64 64" width="64" height="64"><path fill="#fff" d="M32 58s-22-12-22-30a12 12 0 0 1 22-7 12 12 0 0 1 22 7c0 18-22 30-22 30z"/></svg>
+    </div>
+    <h1 class="logo-text">MEDICO<span>PARTNER</span></h1>
+    <p class="tagline">Your daily wellness companion</p>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="screen login">
+  <div class="card login-card">
+    <div class="logo-mini">
+      <svg viewBox="0 0 64 64" width="32" height="32"><path fill="#fff" d="M32 58s-22-12-22-30a12 12 0 0 1 22-7 12 12 0 0 1 22 7c0 18-22 30-22 30z"/></svg>
+    </div>
+    <h2>Welcome Back</h2>
+    <p class="muted">Sign in to continue</p>
+    <form id="loginForm">
+      <label>Username<input type="text" id="username" required placeholder="your name" /></label>
+      <label>Password<input type="password" id="password" required placeholder="••••••••" /></label>
+      <button type="submit" class="btn-primary">Sign in</button>
+      <p class="hint">Hint: any username/password works (demo)</p>
+    </form>
+  </div>
+</section>
+
+<!-- HOME -->
+<section id="home" class="screen home">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mini sm"><svg viewBox="0 0 64 64" width="22" height="22"><path fill="#fff" d="M32 58s-22-12-22-30a12 12 0 0 1 22-7 12 12 0 0 1 22 7c0 18-22 30-22 30z"/></svg></div>
+      <span>MEDICO<b>PARTNER</b></span>
+    </div>
+    <nav>
+      <a href="#" data-tab="dashboard" class="tab active">Home</a>
+      <a href="#" data-tab="about" class="tab">About</a>
+      <a href="#" data-tab="contact" class="tab">Contact</a>
+      <button id="logoutBtn" class="logout">Logout</button>
+    </nav>
+  </header>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="tab-panel active">
+    <div class="hello">
+      <h2>Hello, <span id="userName">Friend</span> 👋</h2>
+      <p class="muted">Here is your wellness dashboard.</p>
+    </div>
+
+    <div class="grid">
+      <!-- Meditation -->
+      <div class="card">
+        <h3>🧘 Meditation</h3>
+        <div class="breath-wrap">
+          <div id="breathCircle" class="breath-circle"><span id="breathLabel">Ready</span></div>
+        </div>
+        <button id="medBtn" class="btn-primary">Start</button>
+      </div>
+
+      <!-- Diet -->
+      <div class="card">
+        <h3>🍎 Daily Diet</h3>
+        <ul class="diet-list">
+          <li><b>Breakfast</b><span>Oats, banana, almonds — 380 kcal</span></li>
+          <li><b>Lunch</b><span>Brown rice, chicken, salad — 620 kcal</span></li>
+          <li><b>Snack</b><span>Yogurt, berries — 180 kcal</span></li>
+          <li><b>Dinner</b><span>Quinoa, veggies, protein — 520 kcal</span></li>
+        </ul>
+        <div class="total">Total: <b>1700 kcal</b></div>
+      </div>
+
+      <!-- Insulin Reminder -->
+      <div class="card reminder" data-key="insulin">
+        <h3>💉 Insulin Reminder</h3>
+        <div class="timer-display"><span class="time">00:00</span></div>
+        <div class="progress"><div class="progress-bar"></div></div>
+        <div class="row">
+          <label>Every <input type="number" class="mins" min="1" value="240" /> min</label>
+          <button class="btn-primary start">Start</button>
+        </div>
+      </div>
+
+      <!-- Water Reminder -->
+      <div class="card reminder" data-key="water">
+        <h3>💧 Water Reminder</h3>
+        <div class="timer-display"><span class="time">00:00</span></div>
+        <div class="progress"><div class="progress-bar"></div></div>
+        <div class="row">
+          <label>Every <input type="number" class="mins" min="1" value="60" /> min</label>
+          <button class="btn-primary start">Start</button>
+        </div>
+      </div>
+
+      <!-- Period Tracker -->
+      <div class="card">
+        <h3>🌸 Period Tracker</h3>
+        <label>Last period start<input type="date" id="periodDate" /></label>
+        <label>Cycle length<input type="number" id="cycleLen" value="28" min="20" max="40" /></label>
+        <div id="periodResult" class="result"></div>
+      </div>
+
+      <!-- Catch Game -->
+      <div class="card">
+        <h3>🎮 Mind Relax · Catch</h3>
+        <canvas id="game" width="380" height="240"></canvas>
+        <div class="row">
+          <span>Score: <b id="score">0</b></span>
+          <button id="gameBtn" class="btn-primary">Play</button>
+        </div>
+      </div>
+
+      <!-- Steps -->
+      <div class="card">
+        <h3>👟 Steps Calculator</h3>
+        <label>Steps<input type="number" id="steps" value="5000" /></label>
+        <div class="row2">
+          <label>Stride (cm)<input type="number" id="stride" value="75" /></label>
+          <label>Weight (kg)<input type="number" id="weight" value="65" /></label>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>Distance</span><b id="km">0 km</b></div>
+          <div class="stat"><span>Calories</span><b id="cal">0 kcal</b></div>
+        </div>
+      </div>
+
+      <!-- BMI -->
+      <div class="card">
+        <h3>⚖️ BMI Calculator</h3>
+        <div class="row2">
+          <label>Height (cm)<input type="number" id="bH" value="170" /></label>
+          <label>Weight (kg)<input type="number" id="bW" value="65" /></label>
+        </div>
+        <div class="bmi-result">
+          <div class="bmi-num" id="bmiNum">—</div>
+          <div class="bmi-cat" id="bmiCat"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="tab-panel">
+    <div class="card big">
+      <h2>About MEDICOPARTNER</h2>
+      <p>MEDICOPARTNER is your all-in-one daily wellness companion. We help you stay mindful, hydrated, healthy, and active through a beautifully simple interface.</p>
+      <h3>Our Mission</h3>
+      <p>To make preventive healthcare accessible, intuitive, and enjoyable for everyone — anytime, anywhere.</p>
+      <h3>Features</h3>
+      <ul class="bullets">
+        <li>Guided meditation with breathing cycles</li>
+        <li>Personalized diet plans</li>
+        <li>Smart insulin & water reminders</li>
+        <li>Period tracker for cycle awareness</li>
+        <li>Mind-relaxing games</li>
+        <li>Steps, calories & BMI calculators</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact" class="tab-panel">
+    <div class="card big">
+      <h2>Contact Us</h2>
+      <p class="muted">We'd love to hear from you.</p>
+      <div class="contact-grid">
+        <div><b>📧 Email</b><br/>support@medicopartner.app</div>
+        <div><b>📞 Phone</b><br/>+1 (555) 010-2026</div>
+        <div><b>📍 Address</b><br/>123 Wellness Ave, Health City</div>
+        <div><b>🕘 Hours</b><br/>Mon–Sun · 24/7 Support</div>
+      </div>
+      <form id="contactForm" class="contact-form">
+        <label>Name<input type="text" required /></label>
+        <label>Email<input type="email" required /></label>
+        <label>Message<textarea rows="4" required></textarea></label>
+        <button type="submit" class="btn-primary">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">© 2026 MEDICOPARTNER · Made with ❤️ for your wellness</footer>
+</section>
+
+<script >
+    // ===== Beep =====
+let audioCtx;
+function beep(freq=880, ms=180, vol=0.2){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.frequency.value = freq; o.type='sine';
+    g.gain.value = vol;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + ms/1000);
+    o.stop(audioCtx.currentTime + ms/1000);
+  }catch(e){}
+}
+function tripleBeep(){ beep(880,180); setTimeout(()=>beep(988,180),220); setTimeout(()=>beep(1175,260),440); }
+
+// ===== Screen routing =====
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ===== Splash → Login =====
+window.addEventListener('load', ()=>{
+  setTimeout(()=>{
+    if(localStorage.getItem('mp_user')){
+      enterHome(localStorage.getItem('mp_user'));
+    }else{
+      show('login');
+    }
+  }, 2200);
+});
+
+// ===== Login =====
+document.getElementById('loginForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const u = document.getElementById('username').value.trim();
+  const p = document.getElementById('password').value;
+  if(!u||!p) return;
+  localStorage.setItem('mp_user', u);
+  enterHome(u);
+});
+
+function enterHome(name){
+  document.getElementById('userName').textContent = name;
+  show('home');
+}
+
+document.getElementById('logoutBtn').addEventListener('click', ()=>{
+  localStorage.removeItem('mp_user');
+  show('login');
+});
+
+// ===== Tabs =====
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click', e=>{
+    e.preventDefault();
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.tab).classList.add('active');
+  });
+});
+
+// ===== Meditation =====
+let medRunning = false, medTimer;
+const breathCircle = document.getElementById('breathCircle');
+const breathLabel = document.getElementById('breathLabel');
+const medBtn = document.getElementById('medBtn');
+medBtn.addEventListener('click', ()=>{
+  medRunning = !medRunning;
+  medBtn.textContent = medRunning ? 'Stop' : 'Start';
+  if(medRunning){
+    cycle('inhale');
+  }else{
+    clearTimeout(medTimer);
+    breathCircle.className = 'breath-circle';
+    breathLabel.textContent = 'Ready';
+  }
+});
+function cycle(phase){
+  breathCircle.className = 'breath-circle ' + phase;
+  breathLabel.textContent = phase === 'inhale' ? 'Inhale' : 'Exhale';
+  beep(phase==='inhale'?660:440, 150);
+  medTimer = setTimeout(()=>cycle(phase==='inhale'?'exhale':'inhale'), 4000);
+}
+
+// ===== Reminders =====
+document.querySelectorAll('.reminder').forEach(card=>{
+  const minsInput = card.querySelector('.mins');
+  const startBtn = card.querySelector('.start');
+  const timeEl = card.querySelector('.time');
+  const bar = card.querySelector('.progress-bar');
+  let total = parseInt(minsInput.value)*60;
+  let remaining = total;
+  let running = false;
+  let interval;
+
+  const render = ()=>{
+    const m = String(Math.floor(remaining/60)).padStart(2,'0');
+    const s = String(remaining%60).padStart(2,'0');
+    timeEl.textContent = `${m}:${s}`;
+    const pct = ((total-remaining)/total)*100;
+    bar.style.width = pct + '%';
+  };
+  render();
+
+  minsInput.addEventListener('change', ()=>{
+    total = Math.max(1, parseInt(minsInput.value)||1)*60;
+    remaining = total;
+    render();
+  });
+
+  startBtn.addEventListener('click', ()=>{
+    running = !running;
+    startBtn.textContent = running ? 'Pause' : 'Start';
+    if(running){
+      remaining = total;
+      render();
+      interval = setInterval(()=>{
+        remaining--;
+        if(remaining<=0){
+          tripleBeep();
+          remaining = total;
+        }
+        render();
+      },1000);
+    }else{
+      clearInterval(interval);
+    }
+  });
+});
+
+// ===== Period Tracker =====
+const periodDate = document.getElementById('periodDate');
+const cycleLen = document.getElementById('cycleLen');
+const periodResult = document.getElementById('periodResult');
+function updatePeriod(){
+  if(!periodDate.value){ periodResult.textContent=''; return; }
+  const d = new Date(periodDate.value);
+  const c = parseInt(cycleLen.value)||28;
+  const next = new Date(d); next.setDate(d.getDate()+c);
+  const fStart = new Date(d); fStart.setDate(d.getDate()+c-14);
+  const fEnd = new Date(fStart); fEnd.setDate(fStart.getDate()+5);
+  const fmt = x=>x.toLocaleDateString();
+  periodResult.innerHTML = `<div>Next period: <b>${fmt(next)}</b></div><div>Fertile window: <b>${fmt(fStart)} – ${fmt(fEnd)}</b></div>`;
+}
+periodDate.addEventListener('change', updatePeriod);
+cycleLen.addEventListener('input', updatePeriod);
+
+// ===== Catch Game =====
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const scoreEl = document.getElementById('score');
+const gameBtn = document.getElementById('gameBtn');
+let game = { running:false, paddleX:190, balls:[], score:0, raf:0, lastSpawn:0 };
+
+canvas.addEventListener('mousemove', e=>{
+  const r = canvas.getBoundingClientRect();
+  game.paddleX = ((e.clientX-r.left)/r.width)*canvas.width;
+});
+canvas.addEventListener('touchmove', e=>{
+  const r = canvas.getBoundingClientRect();
+  game.paddleX = ((e.touches[0].clientX-r.left)/r.width)*canvas.width;
+  e.preventDefault();
+},{passive:false});
+
+gameBtn.addEventListener('click', ()=>{
+  game.running = !game.running;
+  gameBtn.textContent = game.running ? 'Stop' : 'Play';
+  if(game.running){
+    game.balls=[]; game.score=0; scoreEl.textContent='0';
+    game.lastSpawn = performance.now();
+    loop();
+  }else{
+    cancelAnimationFrame(game.raf);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+});
+
+function loop(t){
+  if(!game.running) return;
+  const W=canvas.width,H=canvas.height;
+  ctx.fillStyle='rgba(15,23,42,0.3)'; ctx.fillRect(0,0,W,H);
+
+  if(t-game.lastSpawn > 900){
+    game.balls.push({x:Math.random()*(W-20)+10,y:0,vy:2+Math.random()*2});
+    game.lastSpawn = t;
+  }
+
+  const pw=80,ph=12,px=Math.max(0,Math.min(W-pw,game.paddleX-pw/2));
+  const grad = ctx.createLinearGradient(px,0,px+pw,0);
+  grad.addColorStop(0,'#22d3ee'); grad.addColorStop(1,'#0891b2');
+  ctx.fillStyle=grad; ctx.fillRect(px,H-ph-8,pw,ph);
+
+  game.balls = game.balls.filter(b=>{
+    b.y += b.vy;
+    ctx.beginPath(); ctx.arc(b.x,b.y,10,0,Math.PI*2);
+    ctx.fillStyle='#fbbf24'; ctx.fill();
+    if(b.y>H-ph-18 && b.y<H-8 && b.x>px && b.x<px+pw){
+      game.score++; scoreEl.textContent=game.score; beep(1100,80);
+      return false;
+    }
+    return b.y < H+20;
+  });
+
+  game.raf = requestAnimationFrame(loop);
+}
+
+// ===== Steps =====
+const stepsEl = document.getElementById('steps');
+const strideEl = document.getElementById('stride');
+const weightEl = document.getElementById('weight');
+const kmEl = document.getElementById('km');
+const calEl = document.getElementById('cal');
+function updateSteps(){
+  const s = +stepsEl.value||0, st=+strideEl.value||0, w=+weightEl.value||0;
+  const km = (s*st)/100000;
+  const cal = s*0.04*(w/65);
+  kmEl.textContent = km.toFixed(2)+' km';
+  calEl.textContent = cal.toFixed(0)+' kcal';
+}
+[stepsEl,strideEl,weightEl].forEach(el=>el.addEventListener('input',updateSteps));
+updateSteps();
+
+// ===== BMI =====
+const bH = document.getElementById('bH');
+const bW = document.getElementById('bW');
+const bmiNum = document.getElementById('bmiNum');
+const bmiCat = document.getElementById('bmiCat');
+function updateBMI(){
+  const h = (+bH.value)/100, w=+bW.value;
+  if(!h||!w){bmiNum.textContent='—';bmiCat.textContent='';return;}
+  const v = w/(h*h);
+  bmiNum.textContent = v.toFixed(1);
+  bmiCat.textContent = v<18.5?'Underweight':v<25?'Healthy':v<30?'Overweight':'Obese';
+}
+[bH,bW].forEach(el=>el.addEventListener('input',updateBMI));
+updateBMI();
+
+// ===== Contact =====
+document.getElementById('contactForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  alert('Thanks! Your message has been sent.');
+  e.target.reset();
+});
+
+</script>
+</body>
+</html>
